@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+  <link rel="stylesheet" href="styles.css">
+
+<!-- IMPORTANT FOR MOBILE -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SuperStar SSSEI</title>
+
+<style>
+body {
+  margin: 0;
+  background: #111;
+  color: white;
+  display: flex;
+  justify-content: center;
+  padding: 20px 0;
+  font-family: 'Montserrat', sans-serif;
+  text-align: center;
+}
+
+h1 {
+		animation: glowPulse 2s infinite;
+		font-size: 60px;
+		margin-bottom: 10px;
+		font-weight: bold;
+		color: white;
+		text-shadow:
+			0 0 10px rgba(255,255,255,0.8),
+			0 0 20px rgba(0,150,255,0.6),
+			0 0 40px rgba(0,150,255,0.5);
+		
+	}
+	
+	
+
+    p, h3, h2 {
+	  animation: glowPulse 2s infinite;
+      color: white;
+	  text-shadow:
+			0 0 10px rgba(255,255,255,0.8),
+			0 0 20px rgba(0,150,255,0.6),
+			0 0 40px rgba(0,150,255,0.5);
+	  font-weight: bold;
+	   line-height: 0;
+    }
+	
+	.join {
+		font-size: 40px;
+		}
+	
+	.meet {
+		font-size: 20px;
+		}
+
+/* MAIN GRID */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ROW WRAP FOR MOBILE */
+.row {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* IMAGE BUTTON */
+.img-btn {
+  position: relative;
+  width: 22vw;
+  max-width: 150px;
+  min-width: 70px;
+  margin: 8px;
+  aspect-ratio: 1 / 1;
+  border-radius: 20px;
+  overflow: hidden;
+  display: block;
+  text-decoration: none;
+}
+
+/* IMAGES */
+.img-btn img {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* keeps proper cropping */
+
+  border-radius: 20px;
+  transition: opacity 0.4s ease, transform 0.3s ease;
+  border: 2px solid rgba(255,255,255,0.25);
+}
+
+/* LOCKED / UNLOCKED SWAP */
+.locked-img { opacity: 1; }
+.unlocked-img { opacity: 0; }
+
+.img-btn.unlocked .locked-img { opacity: 0; }
+.img-btn.unlocked .unlocked-img { opacity: 1; transform: scale(1.03); }
+
+/* COUNTDOWN TEXT */
+/* COUNTDOWN TEXT */
+.countdown {
+  position: absolute;
+  bottom: 0; /* Anchors to the bottom of the button */
+  left: 0;
+  width: 100%;
+  padding: 12px 0; /* Space around the text */
+  
+  /* Typography */
+  font-family: 'Montserrat', sans-serif;
+  color: white;
+  text-align: center;
+  font-size: 11px; /* Slightly smaller looks better at the bottom */
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  z-index: 2;
+  pointer-events: none;
+
+  /* Blue Shadow Glow */
+  text-shadow: 
+    0 0 8px var(--glow-color),
+    0 0 15px var(--glow-color);
+
+  /* Gradient Backdrop for Readability */
+  background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%);
+  
+  
+}
+
+/* Ensure the image doesn't get covered awkwardly */
+.img-btn img {
+  z-index: 1;
+}
+
+/* Optional: Make the glow "pulse" to match your headers */
+.img-btn:not(.unlocked) .countdown {
+  animation: countdownPulse 2s infinite ease-in-out;
+}
+
+@keyframes countdownPulse {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; text-shadow: 0 0 15px rgba(0, 150, 255, 1); }
+}
+
+/* HOVER FEEL WITH DYNAMIC GLOW */
+.img-btn {
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+  --glow-color: rgba(255, 255, 255, 0.5); /* Default white glow */
+}
+
+.img-btn:hover {
+  transform: scale(1.08);
+  /* The Glow Effect */
+  box-shadow: 
+    0 0 20px var(--glow-color), 
+    0 0 40px var(--glow-color);
+  z-index: 10;
+}
+
+.img-btn:hover img {
+  border-color: var(--glow-color);
+  filter: brightness(1.1) saturate(1.2);
+}
+
+.img-btn:active {
+  transform: scale(0.97);
+}
+
+/* MOBILE TWEAKS */
+@media (max-width: 600px) {
+  .row {
+    gap: 10px;
+  }
+
+  .countdown {
+    font-size: 8px;
+  }
+}
+#bgImage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('YOUR_IMAGE_OR_VIDEO_FRAME.jpg') center/cover no-repeat;
+  filter: blur(15px);
+  opacity: 0.4;
+  z-index: -3;
+}
+.particles {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -2;
+}
+
+.particles span {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 50%;
+  animation: floatUp linear infinite;
+}
+.lines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.5;
+
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.10) 0px,
+    rgba(255, 255, 255, 0.10) 2px,
+    transparent 2px,
+    transparent 14px
+  );
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(-10vh);
+    opacity: 1;
+  }
+}
+.video-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -3;
+  overflow: hidden;
+}
+
+.video-bg video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  /* blur + cinematic look */
+  filter: blur(0px) brightness(0.6) saturate(1.2);
+
+  transform: scale(1.1); /* hides edges from blur */
+}
+
+.video-bg { z-index: -3; }
+#bgImage or old image layer (REMOVE if replacing)
+.lines { z-index: -2; }
+.particles { z-index: -1; }
+.container { position: relative; z-index: 1; }
+
+.logo {
+	max-width: 200%;
+	max-height: 200%;
+	box-shadow: 
+    0 0 20px var(--glow-color), 
+    0 0 40px var(--glow-color);
+	}
+	
+/* Stack images on top of each other */
+.image-stack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden; /* Clips both images to the radius */
+  pointer-events: auto; /* Essential for mobile long-press detection */
+}
+
+/* Base styles for both images */
+.img-btn img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  transition: transform 0.3s ease, z-index 0.4s step-end; /* Note step-end */
+}
+
+/* State 1: Locked (Normal) */
+.locked-img {
+  z-index: 2; /* In front */
+}
+
+.unlocked-img {
+  z-index: 1; /* Hidden behind */
+}
+
+/* State 2: Unlocked */
+.img-btn.unlocked .locked-img {
+  z-index: 1; /* Locked image moves behind */
+}
+
+.img-btn.unlocked .unlocked-img {
+  z-index: 2; /* Unlocked image moves to front */
+}
+
+/* Disable dragging, long-press, and text selection for all image components */
+.img-btn img, 
+.image-stack, 
+.countdown {
+  -webkit-user-drag: none; /* Safari/Chrome */
+  user-drag: none; /* Standard */
+  
+  -webkit-touch-callout: none; /* Disables mobile long-press menu */
+  -webkit-user-select: none; /* Disables selection */
+  user-select: none;
+}
+
+.leak-guard {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10; /* Sits ABOVE the images and countdown */
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Make sure images stay behind the guard */
+.image-stack {
+  z-index: 1;
+}
+
+.countdown {
+  z-index: 5; /* Text stays visible but protected */
+}
+
+/* Disable right-click for the whole button just in case */
+.img-btn {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+</style>
+</head>
+
+<body>
+<div class="video-bg">
+  <video autoplay muted loop playsinline>
+    <source src="video/title_sss24.mp4" type="video/webm">
+  </video>
+</div>
+<div id="bgImage"></div>
+<div class="particles"></div>
+<div class="lines"></div>
+<div class="container">
+
+
+  <div class="top">
+    <img class="logo" src="img/sss_logo_wide.png">
+	<p class="meet"> ❤︎ Let's meet at SUPERSTAR SSSEI launch, shall we? ❤︎ </p>
+	<p class="join"> Join the Launch Quiz now! </p>
+	</div>
+	
+	<div class="artist">
+	
+	<h1> ARTIST LINEUP </h1>
+  <p> ❤︎ Each artist will be revealed every day! Let's meet every 2PM KST ❤︎ </p>
+  
+  <!-- TOP ROW -->
+  <div class="row">
+  
+
+    <a href="artist01.html" class="img-btn" data-time="2026-04-29T23:06:00" style="--glow-color: rgba(152, 255, 161, 0.8);">
+	<div class="leak-guard"></div>
+	<div class="image-stack">
+      <img class="locked-img" src="img/artist1_locked.png">
+      <img class="unlocked-img" src="img/artist1.png">
+	</div>
+      <span class="countdown"></span>
+    </a>
+
+    <a href="artist02.html" class="img-btn" data-time="2026-04-29T23:06:30" style="--glow-color: rgba(243, 103, 104, 0.8);">
+	<div class="leak-guard"></div>
+	<div class="image-stack">
+      <img class="locked-img" src="img/artist2_locked.png">
+      <img class="unlocked-img" src="img/artist2.png">
+	 </div>
+      <span class="countdown"></span>
+    </a>
+
+    <a href="artist03.html" class="img-btn" data-time="2026-04-29T23:07:00" style="--glow-color: rgba(221, 238, 255, 0.8);">
+	<div class="leak-guard"></div>
+	<div class="image-stack">
+      <img class="locked-img" src="img/artist3_locked.png">
+      <img class="unlocked-img" src="img/artist3.png">
+	 </div>
+      <span class="countdown"></span>
+    </a>
+
+    <a href="artist04.html" class="img-btn" data-time="2026-04-29T23:07:30" style="--glow-color: rgba(10, 35, 54, 0.8);">
+	<div class="leak-guard"></div>
+	<div class="image-stack">
+      <img class="locked-img" src="img/artist4_locked.png">
+      <img class="unlocked-img" src="img/artist4.png">
+	 </div>
+      <span class="countdown"></span>
+    </a>
+
+  </div>
+
+  <!-- BOTTOM ROW -->
+  <div class="row">
+
+    <a href="artist05.html" class="img-btn" data-time="2026-04-29T23:08:00" style="--glow-color: rgba(141, 133, 222, 0.8);">
+	<div class="leak-guard"></div>
+	<div class="image-stack">
+      <img class="locked-img" src="img/artist5_locked.png">
+      <img class="unlocked-img" src="img/artist5.png">
+	  </div>
+      <span class="countdown"></span>
+    </a>
+
+    <a href="artist06.html" class="img-btn" data-time="2026-04-29T23:08:30" style="--glow-color: rgba(244, 214, 71, 0.8);">
+	<div class="leak-guard"></div>
+	<div class="image-stack">
+      <img class="locked-img" src="img/artist6_locked.png">
+      <img class="unlocked-img" src="img/artist6.png">
+	</div>
+      <span class="countdown"></span>
+    </a>
+
+    <a href="artist07.html" class="img-btn" data-time="2026-04-29T23:09:00" style="--glow-color: rgba(255, 67, 152, 0.8);">
+	<div class="leak-guard"></div>
+	<div class="image-stack">
+      <img class="locked-img" src="img/artist7_locked.png">
+      <img class="unlocked-img" src="img/artist7.png">
+	</div>
+      <span class="countdown"></span>
+    </a>
+
+    <a href="artist08.html" class="img-btn" data-time="2026-04-29T23:09:30" style="--glow-color: rgba(120, 120, 120, 0.8);">
+	<div class="leak-guard"></div>
+	<div class="image-stack">
+      <img class="locked-img" src="img/artist8_locked.png">
+      <img class="unlocked-img" src="img/artist8.png">
+	 </div>
+      <span class="countdown"></span>
+    </a>
+
+  </div>
+
+</div>
+
+
+<div class="preview">
+
+<h1> PREVIEW </h1>
+  <p> ❤︎ FOCUS! SUPERSTAR SSSEI coming through! ❤︎ </p>
+  
+</div>
+
+<div class="event">
+
+<h1> LAUNCH EVENT </h1>
+  <p> ❤︎ SSSSEI Pop Quiz! Got what it takes? ❤︎ </p>
+  
+</div>
+</div>
+
+
+
+<audio id="clickSound" src="audio/arrow.ogg"></audio>
+<audio id="errorSound" src="audio/err.ogg" preload="auto"></audio>
+
+<script>
+
+function format(ms) {
+  const d = Math.floor(ms / (1000 * 60 * 60 * 24));
+  const h = Math.floor((ms / (1000 * 60 * 60)) % 24);
+  const m = Math.floor((ms / (1000 * 60)) % 60);
+  const s = Math.floor((ms / 1000) % 60);
+  return `${d}d ${h}h ${m}m ${s}s`;
+}
+
+function update() {
+  const now = Date.now();
+  const clickSfx = document.getElementById("clickSound");
+  const errorSfx = document.getElementById("errorSound");
+
+  document.querySelectorAll(".img-btn").forEach(btn => {
+    const target = new Date(btn.dataset.time).getTime();
+    const diff = target - now;
+    const countdown = btn.querySelector(".countdown");
+
+    if (diff > 0) {
+      countdown.innerText = format(diff);
+      btn.classList.remove("unlocked");
+
+      btn.onclick = (e) => {
+        e.preventDefault();
+        
+        // Play Error SFX
+        if (errorSfx) { 
+          errorSfx.currentTime = 0; 
+          errorSfx.play().catch(e => {}); 
+        }
+        
+        alert(`Unlocks in ${format(diff)}`);
+      };
+
+    } else {
+      countdown.innerText = "";
+      btn.classList.add("unlocked");
+      
+      btn.onclick = (e) => {
+        e.preventDefault();
+        const destination = btn.href;
+
+        // Play Success SFX
+        if (clickSfx) { 
+          clickSfx.currentTime = 0; 
+          clickSfx.play().catch(e => {}); 
+        }
+
+        // Wait for sound before navigating
+        setTimeout(() => {
+          window.location.href = destination;
+        }, 200); 
+      };
+    }
+  });
+}
+
+setInterval(update, 1000);
+update();
+
+const particles = document.querySelector('.particles');
+
+for (let i = 0; i < 120; i++) {
+  let span = document.createElement('span');
+
+  span.style.left = Math.random() * 100 + 'vw';
+  span.style.top = Math.random() * 100 + 'vh';
+
+  span.style.animationDuration = (4 + Math.random() * 6) + 's';
+  span.style.opacity = Math.random();
+
+  particles.appendChild(span);
+}
+
+// Block the right-click menu on all artist buttons
+document.querySelectorAll('.img-btn').forEach(btn => {
+  btn.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+  });
+});
+</script>
+
+</body>
+</html>
