@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SuperStar SSSEI</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      margin: 0;
+      color: white;
+      text-align: center;
+      background: #0b1d3a;
+      transition: background 0.6s ease;
+	  font-family: 'Montserrat', sans-serif;
+    }
+
+    .container {
+      padding: 40px 20px;
+    }
+	
+	
+	button,
+.btn,
+.back-btn {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+}
+	
+    h1 {
+		animation: glowPulse 2s infinite;
+		font-size: 60px;
+		margin-bottom: 10px;
+		font-weight: bold;
+		color: white;
+		text-shadow:
+			0 0 10px rgba(255,255,255,0.8),
+			0 0 20px rgba(0,150,255,0.6),
+			0 0 40px rgba(0,150,255,0.5);
+	}
+	
+	
+
+    p {
+      color: white;
+      margin-bottom: 30px;
+	  text-shadow:
+			0 0 10px rgba(255,255,255,0.8),
+			0 0 20px rgba(0,150,255,0.6),
+			0 0 40px rgba(0,150,255,0.5);
+    }
+
+    /* Image with fade */
+   /* Base style for the main display image */
+#mainImage {
+  max-width: 100%;
+  max-height: 100%;
+  margin-bottom: 30px;
+  border-radius: 18px;
+  /* Remove the border and box-shadow from here if you want it gone */
+  border: none; 
+  box-shadow: none;
+  
+  /* Smooth transition settings */
+  opacity: 1;
+  transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+}
+
+/* When switching, it fades out and shrinks slightly */
+#mainImage.fade-out {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+/* Keep the member icons styled separately so they don't break */
+.member img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.15);
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+    /* Buttons layout */
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+
+/* 1. THE BASE BUTTON (Text is white by default) */
+.btn {
+    padding: 15px 40px;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: 700;
+    color: white !important; /* Forces text to stay white */
+    
+    background: rgba(255, 255, 255, 0.1); 
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    
+    position: relative;
+    overflow: hidden;
+    z-index: 1; /* Keeps the text above the rainbow effect */
+    transition: all 0.3s ease;
+	
+
+}
+
+/* 2. THE HOVER EFFECT (Stays behind text) */
+
+
+/* 3. THE ACTIVE THEMES (Text turns black for contrast) */
+.btn.active {
+    color: white !important; /* Forces text to black when the button is "on" */
+    transform: scale(1.08);
+}
+
+.btn.magnetic.active {
+    background: linear-gradient(45deg, #a7eaff, #ecc5ff);
+    box-shadow: 0 0 20px #ecc5ff;
+}
+
+.btn.dance.active {
+    background: linear-gradient(45deg, #ab875b, #524536);
+    box-shadow: 0 0 20px #524536;
+}
+
+.btn.itsme.active {
+    background: linear-gradient(45deg, #0b00ff, #080380);
+    box-shadow: 0 0 20px #080380;
+}
+
+/* TARGETS BOTH BUTTONS WHEN IDLE (NOT ACTIVE) */
+.btn.magnetic:not(.active), 
+.btn.dance:not(.active),
+.btn.itsme:not(.active) {
+    background: linear-gradient(45deg, #a783bd, #3f0461); 
+    color: white !important;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 0 15px rgba(30, 60, 114, 0.4);
+	opacity: 0.4;
+}
+
+.particles {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.particles span {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 50%;
+  animation: floatUp linear infinite;
+  filter: blur(0.5px);
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(100vh);
+  }
+  to {
+    transform: translateY(-10vh);
+  }
+}
+
+/* Generate particles */
+.particles span:nth-child(odd) {
+  width: 6px;
+  height: 6px;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(-10vh);
+    opacity: 1;
+  }
+}
+
+#bgImage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('https://via.placeholder.com/800x600') center/cover no-repeat;
+  filter: blur(5px);
+  opacity: 0.4;
+  z-index: -2;
+  transition: background-image 0.6s ease;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+}
+
+.lines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+  opacity: 0.5;
+
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.10) 0px,
+    rgba(255, 255, 255, 0.10) 2px,
+    transparent 2px,
+    transparent 14px
+  );
+}
+
+
+#bgImage {
+  z-index: -3;
+}
+
+.lines {
+  z-index: -2;
+}
+
+.particles {
+  z-index: -1;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+}
+
+.member-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.member-row {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.member img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: transform 0.3s ease, filter 0.3s ease;
+  filter: brightness(0.9);
+}
+
+.member img:hover {
+  transform: scale(1.1);
+  filter: brightness(1.0);
+}
+
+
+
+
+
+img,
+.member img {
+  border-radius: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.member img:hover {
+  transform: scale(1.1);
+  box-shadow:
+    0 0 15px rgba(255, 255, 255, 0.4),
+    0 0 30px rgba(255, 255, 255, 0.2);
+}
+
+body {
+  opacity: 0;
+  animation: pageFadeIn 0.8s ease forwards;
+}
+
+@keyframes pageFadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+.play-section {
+  margin-top: 60px;
+  text-align: center;
+  color: white;
+}
+
+/* arrows */
+.album-nav {
+  display: grid;
+  grid-template-columns: 80px 1fr 80px;
+  align-items: center;
+  justify-items: center;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.arrow {
+  font-size: 40px;
+  cursor: pointer;
+  color: white;
+  text-shadow:
+    0 0 10px white,
+    0 0 20px rgba(255,255,255,0.6);
+  transition: transform 0.2s ease;
+}
+
+.arrow:hover {
+  transform: scale(1.2);
+}
+
+/* album */
+.album-display img {
+  width: 180px;
+  height: 180px;
+  border-radius: 20px;
+  border: 2px solid rgba(255,255,255,0.6);
+  box-shadow: 0 0 15px rgba(255,255,255,0.2);
+}
+
+.album-display h2 {
+  margin: 10px 0;
+}
+
+/* track buttons */
+.tracks button {
+  display: block;
+  margin: 8px auto;
+  padding: 10px 25px;
+  border-radius: 20px;
+  border: 2px solid rgba(255,255,255,0.6);
+  background: rgba(0,0,0,0.3);
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.tracks button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 12px rgba(255,255,255,0.3);
+}
+
+.tracks button.active {
+  background: white;
+  color: black;
+  box-shadow: 0 0 15px white;
+}
+
+.back-btn {
+  display: inline-block;
+  margin: 60px auto 20px;
+  padding: 12px 30px;
+  border-radius: 30px;
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+  border: 2px solid rgba(255,255,255,0.6);
+
+  background: linear-gradient(45deg, #4facfe, #00f2fe);
+
+  box-shadow: 0 0 15px rgba(79, 172, 254, 0.4);
+  transition: all 0.3s ease;
+}
+
+/* hover → turns white */
+.back-btn:hover {
+  background: white;
+  color: black;
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(255,255,255,0.6);
+}
+
+.album-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.6);
+  background: rgba(255,255,255,0.2);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dot.active {
+  background: white;
+  box-shadow: 0 0 10px white;
+  transform: scale(1.2);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  /* 'all' handles both opacity and transform; 
+     'ease-in-out' makes the exit as smooth as the entry */
+  transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+  will-change: opacity, transform; /* Optimization for smoother scrolling */
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+  </style>
+</head>
+
+<body id="body" onload="setVersion('itsme')">
+
+	<div class="particles"></div>
+	<div id="bgImage"></div>
+	<div class="lines"></div>
+  <div class="container reveal">
+    <h1>Let's meet ILLIT! ❤︎</h1>
+    <p>ILLIT is a 5 member girl group consisting of members <b>YUNAH, MINJU, MOKA, <br> WONHEE, and IROHA</b>. They debuted with the mini album SUPER REAL ME. </p>
+
+    <img id="mainImage" src="img/loadv3.png">
+
+    <div class="buttons">
+		<button class="btn magnetic" onclick="setVersion('magnetic')">Magnetic</button>
+		<button class="btn dance" onclick="setVersion('dance')">Do the Dance</button>
+		<button class="btn itsme" onclick="setVersion('itsme')">It's Me</button>
+    </div>
+  </div>
+<div class="member-section reveal">
+
+<br><br>
+
+<h1>MEMBERS</h1>
+
+  <!-- TOP ROW (4) -->
+  <div class="member-row">
+    <div class="member">
+      <img src="img/mem/il_yn.png" data-hover="img/mem/il_yn2.png">
+    </div>
+
+    <div class="member">
+      <img src="img/mem/il_mj.png" data-hover="img/mem/il_mj2.png">
+    </div>
+
+    <div class="member">
+      <img src="img/mem/il_mk.png" data-hover="img/mem/il_mk2.png">
+    </div>
+   </div>
+
+  <!-- BOTTOM ROW (3) -->
+  <div class="member-row">
+    <div class="member">
+      <img src="img/mem/il_wh.png" data-hover="img/mem/il_wh2.png">
+    </div>
+
+    <div class="member">
+      <img src="img/mem/il_ir.png" data-hover="img/mem/il_ir2.png">
+    </div>
+	
+  </div>
+
+</div> 
+
+<br><br>
+
+<div class="stream-section reveal">
+
+  <h1>PLAY</h1>
+  <p>Ready to play SuperStar SSSEI With ILLIT! Check out a preview of all their available songs!</p>
+
+  <div class="play-section">
+
+  <div class="album-nav">
+
+  <div class="arrow" onclick="changeAlbum(-1)">&#10094;</div>
+
+  <div class="album-display">
+    <img id="albumCover" src="img/album1.jpg">
+    <h2 id="albumTitle">Album 1</h2>
+	<div class="album-dots" id="albumDots"></div>
+
+    <div class="tracks" id="trackList"></div>
+  </div>
+
+  <div class="arrow" onclick="changeAlbum(1)">&#10095;</div>
+
+</div>
+
+<audio id="cancelSound" src="audio/cancel.ogg"></audio>
+<audio id="clickSound" src="audio/arrow.ogg"></audio> 
+<audio id="audioPlayer" loop></audio>
+
+<a href="sssei.html" class="back-btn">Go Back</a>
+  <script>
+function setVersion(type) {
+  const img = document.getElementById("mainImage");
+  const body = document.getElementById("body");
+  const bg = document.getElementById("bgImage");
+  const buttons = document.querySelectorAll(".btn");
+
+  buttons.forEach(btn => btn.classList.remove("active"));
+  const activeBtn = document.querySelector("." + type);
+  if (activeBtn) activeBtn.classList.add("active");
+
+  img.classList.add("fade-out");
+
+  setTimeout(() => {
+    if (type === "magnetic") {
+      img.src = "img/cardpre/sssei_cardpre_magnetic_illit.png"; 
+      bg.style.backgroundImage = "url('img/bg/il_mn.png')"; 
+      body.style.background = "linear-gradient(135deg, #06375c, #36065c)";
+    }
+
+    if (type === "dance") {
+      img.src = "img/cardpre/sssei_cardpre_do_the_dance_illit.png";
+      bg.style.backgroundImage = "url('img/bg/il_bg.png')";
+      body.style.background = "linear-gradient(135deg, #3b2502, #241a0a)";
+    }
+	
+	if (type === "itsme") {
+      img.src = "img/cardpre/sssei_cardpre_its_me_illit.png";
+      bg.style.backgroundImage = "url('img/bg/il_im.png')";
+      body.style.background = "linear-gradient(135deg, #00035c, #00012b)";
+    }
+
+    img.onload = () => {
+        img.classList.remove("fade-out");
+    };
+  }, 400); 
+}
+  
+   const particles = document.querySelector('.particles');
+
+  for (let i = 0; i < 120; i++) { // ⬅️ increased from ~40 → 120
+    let span = document.createElement('span');
+
+    span.style.left = Math.random() * 100 + 'vw';
+    span.style.top = Math.random() * 100 + 'vh';
+
+    span.style.animationDuration = (4 + Math.random() * 6) + 's';
+    span.style.opacity = Math.random();
+
+    particles.appendChild(span);
+  }
+  
+  document.querySelectorAll(".member img").forEach(img => {
+  const original = img.src;
+  const hover = img.dataset.hover;
+
+  img.addEventListener("mouseenter", () => {
+    if (hover) img.src = hover;
+  });
+
+  img.addEventListener("mouseleave", () => {
+    img.src = original;
+  });
+});
+
+let albums = [
+  {
+    title: "SUPER REAL ME",
+    cover: "https://i.scdn.co/image/ab67616d0000b2737355bfe8caf165c340b0f1b2",
+    tracks: [
+      { name: "Magnetic", file: "audio/illit_magntic_preview.ogg" },
+      { name: "Lucky Girl Syndrome", file: "audio/illit_lucky_girl_syndrome_preview.ogg" }
+    ]
+  },
+  {
+    title: "I'LL LIKE YOU",
+    cover: "https://i.scdn.co/image/ab67616d0000b273f0df3497b0f0f4edcc181ff0",
+    tracks: [
+      { name: "Cherish (My Love)", file: "audio/illit_cherish_preview.ogg" },
+	  { name: "IYKYK (If You Know You Know)", file: "audio/illit_iykyk_preview.ogg" }
+    ]
+  },
+  {
+    title: "bomb",
+    cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRewtOWkqjJnr7LOhhI9Ij6VoQsMlWO1VGnxw&s",
+    tracks: [
+      { name: "Billyeoon Goyangi (Do the Dance)", file: "audio/illit_dance_preview.ogg" },
+	  { name: "jellyous", file: "audio/illit_jellyous_preview.ogg" }
+    ]
+  },
+    {
+    title: "NOT CUTE ANYMORE",
+    cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRewtOWkqjJnr7LOhhI9Ij6VoQsMlWO1VGnxw&s",
+    tracks: [
+      { name: "NOT CUTE ANYMORE", file: "audio/illit_not cute_anymore_preview.ogg" },
+    ]
+  },
+  {
+    title: "MAMIHLAPINATAPAI",
+    cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRewtOWkqjJnr7LOhhI9Ij6VoQsMlWO1VGnxw&s",
+    tracks: [
+      { name: "It's Me", file: "audio/illit_its_me_preview.ogg" },
+	  { name: "Mamihlapinatapai", file: "audio/illit_mamihlapinatapai_preview.ogg" },
+    ]
+  }
+];
+
+let currentAlbum = 0;
+let currentAudio = null;
+let currentButton = null;
+
+function loadAlbum() {
+  const album = albums[currentAlbum];
+
+  document.getElementById("albumTitle").innerText = album.title;
+  document.getElementById("albumCover").src = album.cover;
+
+  const trackList = document.getElementById("trackList");
+  trackList.innerHTML = ""; // clear old tracks
+
+  album.tracks.forEach(track => {
+    const btn = document.createElement("button");
+    btn.innerText = track.name;
+
+    btn.onclick = () => toggleTrack(track.file, btn);
+
+    trackList.appendChild(btn);
+  });
+
+  stopAudio();
+  renderDots();
+}
+
+function changeAlbum(dir) {
+  // Play the arrow click sound
+  const clickSfx = document.getElementById("clickSound");
+  if (clickSfx) {
+    clickSfx.currentTime = 0; // Rewind to start in case of rapid clicking
+    clickSfx.play().catch(e => console.log("Sound blocked by browser:", e));
+  }
+
+  currentAlbum += dir;
+
+  if (currentAlbum < 0) currentAlbum = albums.length - 1;
+  if (currentAlbum >= albums.length) currentAlbum = 0;
+
+  loadAlbum();
+}
+
+function toggleTrack(src, btn) {
+  const audio = document.getElementById("audioPlayer");
+  const clickSfx = document.getElementById("clickSound");
+  const cancelSfx = document.getElementById("cancelSound");
+
+  // IF THE SAME BUTTON IS CLICKED (Stopping the music)
+  if (currentButton === btn) {
+    if (!audio.paused) {
+      audio.pause();
+      btn.classList.remove("active");
+      
+      // Play the "Cancel" sound
+      cancelSfx.currentTime = 0;
+      cancelSfx.play().catch(e => {});
+    } else {
+      // Re-playing from pause
+      audio.play().catch(e => {});
+      btn.classList.add("active");
+      
+      // Play the regular click
+      clickSfx.currentTime = 0;
+      clickSfx.play().catch(e => {});
+    }
+    return;
+  }
+
+  // IF A NEW TRACK IS CLICKED
+  audio.pause();
+  audio.currentTime = 0;
+
+  if (currentButton) currentButton.classList.remove("active");
+
+  audio.src = src;
+  audio.load();
+  audio.play().catch(err => console.log("Blocked:", err));
+
+  // Play regular click for new track
+  clickSfx.currentTime = 0;
+  clickSfx.play().catch(e => {});
+
+  btn.classList.add("active");
+  currentButton = btn;
+}
+
+function stopAudio() {
+  const audio = document.getElementById("audioPlayer");
+  audio.pause();
+  audio.currentTime = 0;
+
+  document.querySelectorAll(".tracks button")
+    .forEach(b => b.classList.remove("active"));
+}
+
+// init
+loadAlbum();
+
+function renderDots() {
+  const dotContainer = document.getElementById("albumDots");
+  dotContainer.innerHTML = "";
+
+  albums.forEach((_, index) => {
+    const dot = document.createElement("div");
+    dot.classList.add("dot");
+
+    if (index === currentAlbum) {
+      dot.classList.add("active");
+    }
+
+    dot.onclick = () => {
+      currentAlbum = index;
+      loadAlbum();
+    };
+
+    dotContainer.appendChild(dot);
+  });
+}
+
+// Function to play the click sound
+function playClick() {
+  const clickSfx = document.getElementById("clickSound");
+  if (clickSfx) {
+    clickSfx.currentTime = 0; 
+    clickSfx.play().catch(e => console.log("Sound interaction required"));
+  }
+}
+
+// Attach the sound to arrows, version buttons, and the back button
+// We use :not(.tracks button) to let toggleTrack handle its own sounds
+document.querySelectorAll('button:not(.tracks button), .back-btn, .arrow').forEach(element => {
+  element.addEventListener('click', playClick);
+});
+
+const observerOptions = {
+  threshold: 0.15 // Adjust this (0.0 to 1.0) to change when the fade triggers
+};
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      // Add the class when it enters the screen
+      entry.target.classList.add('visible');
+    } else {
+      // Remove the class when it leaves the screen (scrolling up or past it)
+      entry.target.classList.remove('visible');
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.reveal').forEach(el => {
+  revealObserver.observe(el);
+});
+
+function authenticate() {
+    const correctUser = "sssei";
+    const correctPass = "eternal";
+
+    let user = prompt("Sign in\nhttps://atheart-reveal.local\n\nUsername:");
+    let pass = prompt("Password:");
+
+    if (user === correctUser && pass === correctPass) {
+        console.log("Access Granted");
+    } else {
+        alert("Invalid credentials. Please refresh to try again.");
+        document.body.innerHTML = "<h1 style='color:white; text-align:center; margin-top:20%;'>401 Unauthorized Access</h1>";
+        throw new Error("Auth Failed"); // Stops further script execution
+    }
+}
+
+const releaseDate = new Date("2026-04-29T12:56:00").getTime();
+
+function handleSecurity() {
+    const now = Date.now();
+    
+    // Only trigger the prompt if we are BEFORE the release date
+    if (now < releaseDate) {
+        authenticate();
+    } else {
+        console.log("Content officially released. Skipping login.");
+    }
+}
+
+// ONLY call this one. It will decide whether to call authenticate().
+handleSecurity();
+</script>
+
+</body>
+</html>
